@@ -1,8 +1,8 @@
-# Privacy policy: DiffStyle for LinkedIn
+# Privacy policy: DiffStyle for LinkedIn™
 
 _Last updated: 18 November 2026_
 
-DiffStyle for LinkedIn ("DiffStyle") is a browser extension that adds a text formatting toolbar and a
+DiffStyle for LinkedIn™ ("DiffStyle") is a browser extension that adds a text formatting toolbar and a
 character counter to LinkedIn's post, comment and message boxes.
 
 ## What DiffStyle collects

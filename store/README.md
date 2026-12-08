@@ -16,21 +16,21 @@ Build the upload with `./scripts/package.sh` (makes `dist/diffstyle-<version>.zi
 
 ## 3. Store listing tab
 
-**Title** (from the manifest): `DiffStyle for LinkedIn`
+**Title** (from the manifest): `DiffStyle for LinkedIn™`
 
 **Summary** (from the manifest, max 132 chars):
-> Bold, italic, lists and more for LinkedIn posts, comments and messages, plus an always-visible character counter.
+> Bold, italic, lists and more for LinkedIn™ posts, comments and messages, plus an always-visible character counter.
 
 **Description:**
 
 ```
-Format your LinkedIn posts, comments and messages right where you write them. No more copying text into a converter and pasting it back.
+Format your LinkedIn™ posts, comments and messages right where you write them. No more copying text into a converter and pasting it back.
 
-DiffStyle adds a small toolbar to LinkedIn's post box, comment and reply boxes, floating chat windows and the Messaging page.
+DiffStyle adds a small toolbar to the LinkedIn™ post box, comment and reply boxes, floating chat windows and the Messaging page.
 
 WHAT YOU GET
-• Always-visible character counter on posts (x / 3,000) and comments (x / 1,250). LinkedIn only tells you once you're over; DiffStyle counts from the first word.
-• Real bold in posts, using LinkedIn's own bold: plain text that search and screen readers read normally.
+• Always-visible character counter on posts (x / 3,000) and comments (x / 1,250). LinkedIn™ only tells you once you're over; DiffStyle counts from the first word.
+• Real bold in posts, using the bold built into LinkedIn™: plain text that search and screen readers read normally.
 • Bold, italic, underline and strikethrough in comments and messages.
 • More styles: serif bold, script, double-struck and monospace.
 • UPPERCASE and lowercase in one click.
@@ -40,7 +40,7 @@ WHAT YOU GET
 • Accented letters (é, ñ, ü…) keep their accents when styled.
 
 HONEST ABOUT THE TRADE-OFFS
-Apart from bold in posts, LinkedIn has no real formatting. Italic, underline and the other stylized options swap your letters for Unicode look-alike symbols. Those words can't be found by LinkedIn search or Google, may be harder for the feed to understand, and screen readers skip them or spell them out. DiffStyle keeps the safe buttons and the stylized ones apart, and marks every stylized button so you can use them on purpose: for a few words, not whole paragraphs.
+Apart from bold in posts, LinkedIn™ has no real formatting. Italic, underline and the other stylized options swap your letters for Unicode look-alike symbols. Those words can't be found by LinkedIn™ search or Google, may be harder for the feed to understand, and screen readers skip them or spell them out. DiffStyle keeps the safe buttons and the stylized ones apart, and marks every stylized button so you can use them on purpose: for a few words, not whole paragraphs.
 
 PRIVATE BY DESIGN
 DiffStyle collects no data. It makes no network requests, has no analytics and stores nothing. Your text never leaves your browser.
@@ -59,9 +59,9 @@ DiffStyle is an independent project by Simon Diff. It is not affiliated with, en
 | Field | File |
 |---|---|
 | Store icon (128×128) | `icons/icon128.png` |
-| Screenshots (1280×800, up to 5) | `screenshot-1-post.png`, `screenshot-2-comment.png`, `screenshot-3-message.png`, `screenshot-4-warning.png` |
+| Screenshots (1280×800, up to 5), in this order | `screenshot-1-post.png`, `screenshot-2-comment.png`, `screenshot-3-message.png`, `screenshot-4-warning.png`, `screenshot-5-fonts.png` |
 | Small promo tile (440×280) | `promo-small-440x280.png` |
-| Marquee (1400×560) | optional, only used if Google features the extension; skip |
+| Marquee promo tile (1400×560) | `marquee-1400x560.png` (shown if the store features the extension) |
 
 **Additional fields:**
 - Official URL: none
@@ -110,6 +110,8 @@ Review usually takes from a few days to a couple of weeks for a first submission
 
 ## Regenerating the screenshots
 
-The screenshots show the real extension (loaded unpacked in Chromium) on mock pages that imitate LinkedIn's editors
-with made-up people. They contain no LinkedIn logo and no real account. Real screenshots from your own LinkedIn work too, as long as
+All images in `store/images/` are rendered by `node store/render/render.js` (needs Playwright with Chromium;
+pass scene names such as `post promo` to redo only some). They show the real extension, loaded unpacked, on mock pages
+(`store/render/scene.html` and `scene.js`) that imitate LinkedIn's feed, post box, comment box and chat window
+with made-up people. No request reaches LinkedIn, and the images contain no LinkedIn logo and no real account. Real screenshots from your own LinkedIn work too, as long as
 they're 1280×800 or 640×400 and don't show other people's private data.

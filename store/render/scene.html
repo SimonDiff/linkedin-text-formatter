@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<!--
+  Mock pages for the Chrome Web Store images. render.js serves this file at
+  https://www.linkedin.com/... so the real extension attaches to the editors.
+  It imitates LinkedIn's layout with made-up people and no LinkedIn logo.
+-->
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body { font-family: Inter, -apple-system, system-ui, sans-serif; color: rgba(0,0,0,.9); -webkit-font-smoothing: antialiased; overflow: hidden; }
+  .stage { position: relative; overflow: hidden; background: radial-gradient(1200px 600px at 85% -10%, #ffe3f1 0%, rgba(255,227,241,0) 60%), linear-gradient(180deg, #faf8f5, #f1eee9); }
+  .stage.dark { background: radial-gradient(900px 500px at 80% 0%, #6b1550 0%, rgba(107,21,80,0) 70%), linear-gradient(135deg, #1d1b22, #26202a); color: #fff; }
+
+  /* Headline band */
+  .head { position: absolute; left: 0; right: 0; top: 38px; text-align: center; }
+  .eyebrow { font-size: 15px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #c2187a; margin-bottom: 10px; }
+  .title { font-size: 44px; line-height: 1.1; font-weight: 800; letter-spacing: -.025em; color: #1d1b1f; }
+  .sub { font-size: 19px; color: #5d5a60; margin-top: 10px; }
+
+  /* Browser window */
+  .browser { position: absolute; background: #fff; border-radius: 14px 14px 0 0; overflow: hidden;
+    box-shadow: 0 30px 80px rgba(40, 20, 50, .22), 0 0 0 1px rgba(0,0,0,.08); }
+  .chrome { height: 38px; background: #ecebef; display: flex; align-items: center; gap: 8px; padding: 0 14px; border-bottom: 1px solid #dcdbe0; }
+  .chrome i { width: 12px; height: 12px; border-radius: 50%; background: #d4d3d8; display: block; }
+  .chrome i:nth-child(1) { background: #ff5f57; } .chrome i:nth-child(2) { background: #febc2e; } .chrome i:nth-child(3) { background: #28c840; }
+  .url { margin-left: 18px; flex: 0 0 360px; height: 24px; border-radius: 12px; background: #fff; font-size: 12.5px; color: #5f5d66; display: flex; align-items: center; padding-left: 14px; }
+  .ext { margin-left: auto; width: 22px; height: 22px; border-radius: 5px; background: url(/__icon128.png) center/cover; }
+  .page { position: relative; color: rgba(0,0,0,.9); background: #f4f2ee; height: calc(100% - 38px); overflow: hidden; }
+
+  /* LinkedIn-like nav (no logo) */
+  .nav { height: 52px; background: #fff; border-bottom: 1px solid #e8e6e1; display: flex; align-items: center; padding: 0 28px; gap: 10px; }
+  .nav .logo { width: 34px; height: 34px; border-radius: 6px; background: #d9d6d0; }
+  .nav .search { width: 260px; height: 34px; border-radius: 4px; background: #edf3f8; font-size: 14px; color: #666; display: flex; align-items: center; padding-left: 14px; }
+  .nav .items { margin-left: auto; display: flex; gap: 26px; }
+  .nav .it { display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 12px; color: #666; }
+  .nav .it b { width: 22px; height: 18px; border-radius: 4px; background: #c9c6c1; display: block; }
+  .nav .it.on { color: #1d1b1f; } .nav .it.on b { background: #4a4848; }
+
+  .cols { display: flex; gap: 22px; padding: 22px 28px 0; justify-content: center; }
+  .card { background: #fff; border-radius: 8px; box-shadow: 0 0 0 1px rgba(0,0,0,.08); }
+  .left { width: 210px; flex: none; }
+  .left .cover { height: 56px; background: linear-gradient(120deg, #a8c4dc, #d8c9e6); border-radius: 8px 8px 0 0; }
+  .left .me { text-align: center; padding: 0 14px 16px; }
+  .left .me .av { width: 64px; height: 64px; margin: -32px auto 8px; border: 2px solid #fff; font-size: 22px; }
+  .left .me h4 { margin: 0; font-size: 16px; }
+  .left .me p { margin: 4px 0 0; font-size: 12px; color: #666; }
+  .center { width: 540px; flex: none; display: flex; flex-direction: column; gap: 10px; }
+  .right { width: 290px; flex: none; padding: 14px 16px; }
+  .right h4 { margin: 0 0 10px; font-size: 16px; }
+  .line { height: 9px; border-radius: 5px; background: #e9e7e3; margin: 9px 0; }
+  .news { font-size: 13px; font-weight: 600; margin: 12px 0 2px; }
+  .news + small { font-size: 12px; color: #888; }
+
+  .av { border-radius: 50%; color: #fff; font-weight: 700; display: flex; align-items: center; justify-content: center; flex: none; }
+  .a1 { background: linear-gradient(135deg, #f472b6, #db2777); }
+  .a2 { background: linear-gradient(135deg, #5eb5a6, #2f8f7f); }
+  .a3 { background: linear-gradient(135deg, #8aa8f0, #4c6fd8); }
+  .a4 { background: linear-gradient(135deg, #f5b86a, #e0862b); }
+
+  .start { padding: 12px 16px; display: flex; gap: 10px; align-items: center; }
+  .start .av { width: 48px; height: 48px; font-size: 17px; }
+  .start .fake { flex: 1; height: 48px; border-radius: 24px; border: 1px solid #b7b5b0; font-size: 14px; color: #666; font-weight: 600; display: flex; align-items: center; padding-left: 18px; }
+
+  .post { padding: 14px 16px 6px; }
+  .post .who { display: flex; gap: 10px; align-items: center; }
+  .post .who .av { width: 48px; height: 48px; font-size: 17px; }
+  .post .who h5 { margin: 0; font-size: 14px; }
+  .post .who p { margin: 2px 0 0; font-size: 12px; color: #666; }
+  .post .body { font-size: 14px; line-height: 1.45; margin: 12px 0 10px; }
+  .post .stats { font-size: 12px; color: #666; padding: 6px 0; border-bottom: 1px solid #e8e6e1; }
+  .post .acts { display: flex; justify-content: space-around; padding: 4px 0; font-size: 14px; font-weight: 600; color: #666; }
+  .post .acts span { padding: 10px 8px; }
+
+  /* Comment box */
+  .comments-comment-box { display: flex; gap: 8px; padding: 8px 0 12px; align-items: flex-start; }
+  .comments-comment-box .av { width: 40px; height: 40px; font-size: 14px; }
+  .comments-comment-box__form { flex: 1; }
+  .cbox { border: 1px solid #8c8c8c; border-radius: 20px; padding: 6px 12px 6px 14px; display: flex; flex-direction: column; background: #fff; }
+  .cbox:focus-within { box-shadow: 0 0 0 1px #6d6d6d; }
+  .crow { display: flex; align-items: flex-end; gap: 6px; }
+  .crow [contenteditable] { flex: 1; outline: none; font-size: 14px; line-height: 1.45; padding: 4px 0; }
+  .crow button { border: 0; background: none; padding: 4px; width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; color: #666; }
+  .cbtn { margin-top: 8px; background: #0a66c2; color: #fff; font-weight: 600; border: 0; border-radius: 16px; padding: 6px 16px; font: 600 14px Inter, sans-serif; }
+  .reply { display: flex; gap: 8px; margin-top: 4px; }
+  .reply .av { width: 32px; height: 32px; font-size: 12px; }
+  .bubble { background: #f2f2f2; border-radius: 0 8px 8px 8px; padding: 8px 12px; font-size: 13.5px; line-height: 1.4; flex: 1; }
+  .bubble b { font-size: 13px; display: block; }
+
+  /* Post modal */
+  .overlay { position: absolute; inset: 52px 0 0 0; background: rgba(0,0,0,.6); z-index: 5; }
+  [role="dialog"] { position: absolute; z-index: 6; left: 50%; top: 82px; transform: translateX(-50%); width: 700px; background: #fff; border-radius: 10px; box-shadow: 0 10px 40px rgba(0,0,0,.3); display: flex; flex-direction: column; }
+  .dhead { display: flex; gap: 12px; align-items: center; padding: 20px 24px 12px; }
+  .dhead .av { width: 52px; height: 52px; font-size: 18px; }
+  .dhead h3 { margin: 0; font-size: 19px; }
+  .dhead p { margin: 2px 0 0; font-size: 14px; color: #555; }
+  .dhead .x { margin-left: auto; font-size: 22px; color: #666; }
+  .dbody { overflow-y: auto; padding: 0 24px; }
+  .tiptap { outline: none; font-size: 16px; line-height: 1.55; min-height: 230px; padding: 10px 0; }
+  .tiptap p { margin: 0; }
+  .dfoot { border-top: 1px solid #e8e6e1; padding: 14px 24px; display: flex; align-items: center; gap: 18px; color: #666; }
+  .dfoot .ic { width: 22px; height: 22px; border-radius: 5px; background: #d1cfca; }
+  .dfoot .post-btn { margin-left: auto; background: #0a66c2; color: #fff; border-radius: 18px; padding: 8px 20px; font-weight: 600; font-size: 15px; }
+
+  /* Messaging overlay */
+  .msgbar { position: absolute; right: 28px; bottom: 0; width: 290px; height: 48px; background: #fff; border-radius: 10px 10px 0 0; box-shadow: 0 0 0 1px rgba(0,0,0,.1), 0 4px 12px rgba(0,0,0,.12); display: flex; align-items: center; gap: 8px; padding: 0 12px; font-weight: 600; font-size: 14px; z-index: 6; }
+  .msgbar .av { width: 32px; height: 32px; font-size: 12px; }
+  .msg-overlay-conversation-bubble { position: absolute; right: 330px; bottom: 0; width: 400px; height: 470px; background: #fff; border-radius: 10px 10px 0 0; box-shadow: 0 0 0 1px rgba(0,0,0,.1), 0 8px 28px rgba(0,0,0,.2); display: flex; flex-direction: column; z-index: 7; }
+  .mhead { display: flex; align-items: center; gap: 8px; padding: 9px 12px; border-bottom: 1px solid #e8e6e1; }
+  .mhead .av { width: 32px; height: 32px; font-size: 12px; }
+  .mhead h5 { margin: 0; font-size: 14px; } .mhead p { margin: 0; font-size: 11.5px; color: #666; }
+  .mlist { flex: 1; padding: 12px; font-size: 13.5px; line-height: 1.42; overflow: hidden; }
+  .mrow { display: flex; gap: 8px; margin-bottom: 12px; }
+  .mrow .av { width: 32px; height: 32px; font-size: 12px; }
+  .mrow b { font-size: 13px; } .mrow small { color: #666; font-size: 12px; margin-left: 4px; }
+  .msg-form { border-top: 1px solid #e8e6e1; }
+  .msg-form__msg-content-container { padding: 8px 12px; }
+  .msg-form__contenteditable { outline: none; min-height: 88px; font-size: 14px; line-height: 1.45; background: #f4f2ee; border-radius: 6px; padding: 8px 10px; }
+  .msg-form__contenteditable p { margin: 0; }
+  .mfoot { display: flex; align-items: center; gap: 12px; padding: 8px 12px; border-top: 1px solid #e8e6e1; }
+  .mfoot .ic { width: 20px; height: 20px; border-radius: 4px; background: #d1cfca; }
+  .mfoot .send { margin-left: auto; background: #0a66c2; color: #fff; border-radius: 14px; padding: 5px 14px; font-weight: 600; font-size: 13px; }
+
+  /* Callouts drawn on top by render.js (as popovers, in the top layer) */
+  .callout, .ring, .leader, .cursor { inset: auto; margin: 0; overflow: visible; }
+  .ring, .cursor { background: transparent; padding: 0; }
+  .leader { border: 0; padding: 0; }
+  .callout { position: fixed; border: 0; z-index: 1000; background: #c2187a; color: #fff; font-weight: 700; font-size: 16px; padding: 9px 16px; border-radius: 22px; white-space: nowrap; box-shadow: 0 8px 22px rgba(194,24,122,.35); }
+  .callout small { display: block; font-weight: 500; font-size: 13.5px; opacity: .92; margin-top: 2px; white-space: normal; }
+  .ring { position: fixed; z-index: 999; border: 3px solid #c2187a; border-radius: 10px; box-shadow: 0 0 0 5px rgba(194,24,122,.18); pointer-events: none; }
+  .leader { position: fixed; z-index: 998; background: #c2187a; pointer-events: none; }
+  .cursor { position: fixed; border: 0; z-index: 1001; width: 26px; height: 26px; pointer-events: none; }
+
+  /* Brand blocks for promo tiles */
+  .promo-card { position: absolute; color: rgba(0,0,0,.9); background: #fff; border-radius: 14px; padding: 4px 8px 0; box-shadow: 0 10px 30px rgba(0,0,0,.35); }
+  .promo-card .comments-comment-box > .av { display: none; }
+  .brand { position: absolute; display: flex; align-items: center; gap: 18px; }
+  .brand img { border-radius: 22%; box-shadow: 0 6px 20px rgba(0,0,0,.25); }
+  .brand .nm { font-weight: 800; letter-spacing: -.02em; line-height: 1.02; }
+  .brand .nm span { color: #ff5fb4; }
+  .stage:not(.dark) .brand .nm span { color: #c2187a; }
+  .tag { position: absolute; color: rgba(255,255,255,.82); line-height: 1.4; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="/__scene.js"></script>
+</body>
+</html>

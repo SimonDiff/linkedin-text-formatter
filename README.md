@@ -1,6 +1,6 @@
-# DiffStyle for LinkedIn
+# DiffStyle for LinkedIn™
 
-<img src="docs/screenshots/diffstyle-linkedin-announcement-wide.png" alt="DiffStyle for LinkedIn Chrome extension" width="100%">
+<img src="docs/screenshots/diffstyle-linkedin-announcement-wide.png" alt="DiffStyle for LinkedIn™ Chrome extension" width="100%">
 
 A Chrome extension that adds a formatting toolbar and a permanent character counter to LinkedIn posts,
 comments and messages. It collects no data: see the [privacy policy](PRIVACY.md).
