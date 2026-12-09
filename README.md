@@ -86,6 +86,7 @@ Ideas welcome, see below.
 
 ## Feedback, bugs and feature requests
 
+- Email [hello@simondiff.com](mailto:hello@simondiff.com),
 - Open an [issue on GitHub](https://github.com/SimonDiff/linkedin-text-formatter/issues), or
 - Send me a DM on [LinkedIn](https://www.linkedin.com/in/simondiff/).
 

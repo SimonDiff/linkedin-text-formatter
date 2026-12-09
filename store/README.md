@@ -7,7 +7,7 @@ Build the upload with `./scripts/package.sh` (makes `dist/diffstyle-<version>.zi
 
 1. Turn on **2-Step Verification** on the Google account that will own the extension (required to publish).
 2. Open the [Chrome Web Store Developer Dashboard](https://chrome.google.com/webstore/devconsole), accept the developer agreement and pay the **one-time US$5 registration fee**.
-3. In **Account**: set the publisher name (e.g. `Simon Diff`), verify the contact email.
+3. In **Account**: set the publisher name (e.g. `Simon Diff`) and the contact email `hello@simondiff.com` (shown on the listing), and verify it.
 4. **Trader status** (EU rule): a free hobby project with no revenue is normally **non-trader**. Declaring yourself a trader publishes an address and phone number on the listing.
 
 ## 2. Upload
@@ -51,7 +51,7 @@ https://github.com/SimonDiff/linkedin-text-formatter
 New versions and fixes may be published on GitHub first: every Chrome Web Store update waits for Google's review, so the store version can be a few days behind.
 
 FEEDBACK, BUG REPORTS AND REQUESTS
-Open an issue on GitHub: https://github.com/SimonDiff/linkedin-text-formatter/issues
+Email hello@simondiff.com, or open an issue on GitHub: https://github.com/SimonDiff/linkedin-text-formatter/issues
 
 DiffStyle is an independent project by Simon Diff. It is not affiliated with, endorsed by or sponsored by LinkedIn Corporation. LinkedIn is a trademark of LinkedIn Corporation.
 ```

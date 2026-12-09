@@ -30,7 +30,7 @@ If this ever changes, this page will be updated before the new version is publis
 
 ## Contact
 
-Simon Diff, via [GitHub issues](https://github.com/SimonDiff/linkedin-text-formatter/issues)
+Simon Diff, at [hello@simondiff.com](mailto:hello@simondiff.com) or via [GitHub issues](https://github.com/SimonDiff/linkedin-text-formatter/issues)
 or [LinkedIn](https://www.linkedin.com/in/simondiff/).
 
 DiffStyle is an independent open source project, not affiliated with or endorsed by LinkedIn.
