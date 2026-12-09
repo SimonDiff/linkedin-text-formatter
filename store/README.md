@@ -59,7 +59,9 @@ DiffStyle is an independent project by Simon Diff. It is not affiliated with, en
 **Category:** Productivity › Communication (or Tools)
 **Language:** English
 
-**Graphic assets** (all in `store/images/`):
+**Graphic assets:** the images are in this repo's `store/images/` folder, which only exists once PRs #5 and #6 are merged. Until then they are on the
+[`claude/project-thread-jilivf` branch](https://github.com/SimonDiff/linkedin-text-formatter/tree/claude/project-thread-jilivf/store/images).
+The store icon is `icons/icon128.png`, already on `main`.
 
 | Field | File |
 |---|---|
