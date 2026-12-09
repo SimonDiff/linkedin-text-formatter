@@ -45,8 +45,13 @@ Apart from bold in posts, LinkedIn™ has no real formatting. Italic, underline 
 PRIVATE BY DESIGN
 DiffStyle collects no data. It makes no network requests, has no analytics and stores nothing. Your text never leaves your browser.
 
-OPEN SOURCE
-Code, issues and feature requests: https://github.com/SimonDiff/linkedin-text-formatter
+FREE, PUBLIC AND OPEN SOURCE
+DiffStyle is free, and all of its code is public on GitHub, so anyone can check exactly what it does:
+https://github.com/SimonDiff/linkedin-text-formatter
+New versions and fixes may be published on GitHub first: every Chrome Web Store update waits for Google's review, so the store version can be a few days behind.
+
+FEEDBACK, BUG REPORTS AND REQUESTS
+Open an issue on GitHub: https://github.com/SimonDiff/linkedin-text-formatter/issues
 
 DiffStyle is an independent project by Simon Diff. It is not affiliated with, endorsed by or sponsored by LinkedIn Corporation. LinkedIn is a trademark of LinkedIn Corporation.
 ```

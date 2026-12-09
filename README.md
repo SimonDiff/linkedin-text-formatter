@@ -70,6 +70,8 @@ The extension isn't on the Chrome Web Store yet. For now you install it from thi
 5. Click **Load unpacked** and select the `linkedin-text-formatter-main` folder (the one that contains `manifest.json`).
 6. Open LinkedIn, or reload any LinkedIn tab that was already open.
 
+New versions and fixes land here on GitHub first; the Chrome Web Store version follows once Google has reviewed it.
+
 **To update:** download the ZIP again, replace the old folder with the new one, then click the ↻ reload icon on the
 extension's card in `chrome://extensions` and reload LinkedIn.
 
