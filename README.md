@@ -7,7 +7,7 @@ comments and messages. It collects no data: see the [privacy policy](PRIVACY.md)
 
 DiffStyle is an independent project, not affiliated with or endorsed by LinkedIn.
 
-**[Add to Chrome from the Chrome Web Store](https://chromewebstore.google.com/detail/STORE_LISTING_ID)** · [Install details](#install-chrome)
+**[Add to Chrome from the Chrome Web Store](https://chromewebstore.google.com/detail/diffstyle-for-linkedin/ldaeiopcklakdajaiiidcnmgcocepjkc)** · [Install details](#install-chrome)
 
 | Post | Comment | Message |
 |---|---|---|
@@ -60,7 +60,7 @@ That's why the toolbar keeps the two groups apart, with a divider between them, 
 
 ## Install (Chrome)
 
-Install **[DiffStyle for LinkedIn™ from the Chrome Web Store](https://chromewebstore.google.com/detail/STORE_LISTING_ID)**, then open LinkedIn
+Install **[DiffStyle for LinkedIn™ from the Chrome Web Store](https://chromewebstore.google.com/detail/diffstyle-for-linkedin/ldaeiopcklakdajaiiidcnmgcocepjkc)**, then open LinkedIn
 (or reload any LinkedIn tab that was already open). Chrome keeps it up to date for you.
 
 New versions and fixes may land here on GitHub a few days before the store version,
