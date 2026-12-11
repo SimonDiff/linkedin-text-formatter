@@ -7,7 +7,7 @@ comments and messages. It collects no data: see the [privacy policy](PRIVACY.md)
 
 DiffStyle is an independent project, not affiliated with or endorsed by LinkedIn.
 
-[Jump to Install (Chrome)](#install-chrome)
+**[Add to Chrome from the Chrome Web Store](https://chromewebstore.google.com/detail/diffstyle-for-linkedin/ldaeiopcklakdajaiiidcnmgcocepjkc)** · [Install details](#install-chrome)
 
 | Post | Comment | Message |
 |---|---|---|
@@ -60,26 +60,17 @@ That's why the toolbar keeps the two groups apart, with a divider between them, 
 
 ## Install (Chrome)
 
-The extension isn't on the Chrome Web Store yet. For now you install it from this repo:
+Install **[DiffStyle for LinkedIn™ from the Chrome Web Store](https://chromewebstore.google.com/detail/diffstyle-for-linkedin/ldaeiopcklakdajaiiidcnmgcocepjkc)**, then open LinkedIn
+(or reload any LinkedIn tab that was already open). Chrome keeps it up to date for you.
 
-1. On this page, click the green **Code** button, then **Download ZIP**.
-2. Unzip it. You get a folder called `linkedin-text-formatter-main`. Keep it somewhere permanent:
-   Chrome loads the extension from that folder, so deleting or moving it removes the extension.
-3. In Chrome, go to `chrome://extensions`.
-4. Turn on **Developer mode** (switch in the top right corner).
-5. Click **Load unpacked** and select the `linkedin-text-formatter-main` folder (the one that contains `manifest.json`).
-6. Open LinkedIn, or reload any LinkedIn tab that was already open.
-
-New versions and fixes land here on GitHub first; the Chrome Web Store version follows once Google has reviewed it.
-
-**To update:** download the ZIP again, replace the old folder with the new one, then click the ↻ reload icon on the
-extension's card in `chrome://extensions` and reload LinkedIn.
+New versions and fixes may land here on GitHub a few days before the store version,
+because every store update waits for Google's review. If you want them early, see
+[Manual install from GitHub](#manual-install-from-github) below.
 
 ## Roadmap
 
 - **Clearer warnings in the toolbar** when a style hurts reach, search or accessibility, right where you apply it,
   not only in the ⓘ tooltips.
-- Chrome Web Store release, so you no longer need Developer mode.
 - Other browsers.
 
 Ideas welcome, see below.
@@ -107,6 +98,24 @@ If you write in one of those, please fork this repo and make it yours. All the c
 Open an issue or DM me if you build one: I'll link to it from here.
 
 ## For developers
+
+### Manual install from GitHub
+
+Use this to try changes before they reach the Chrome Web Store, or to run your own fork.
+If you also have the store version installed, turn one of the two off so you don't get two toolbars.
+
+1. On this page, click the green **Code** button, then **Download ZIP**.
+2. Unzip it. You get a folder called `linkedin-text-formatter-main`. Keep it somewhere permanent:
+   Chrome loads the extension from that folder, so deleting or moving it removes the extension.
+3. In Chrome, go to `chrome://extensions`.
+4. Turn on **Developer mode** (switch in the top right corner).
+5. Click **Load unpacked** and select the `linkedin-text-formatter-main` folder (the one that contains `manifest.json`).
+6. Open LinkedIn, or reload any LinkedIn tab that was already open.
+
+**To update:** download the ZIP again, replace the old folder with the new one, then click the ↻ reload icon on the
+extension's card in `chrome://extensions` and reload LinkedIn.
+
+### Working on the code
 
 **Packaging for the Chrome Web Store:** `./scripts/package.sh` builds `dist/diffstyle-<version>.zip` with only the
 files the extension needs (manifest, icons, `src/`, license). Listing text and images live in [`store/`](store/).
