@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "DiffStyle for LinkedIn™",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "description": "Bold, italic, lists and more for LinkedIn™ posts, comments and messages, plus an always-visible character counter.",
   "homepage_url": "https://github.com/SimonDiff/linkedin-text-formatter",
   "icons": {

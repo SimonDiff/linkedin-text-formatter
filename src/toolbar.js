@@ -8,7 +8,7 @@
 
   // Line icons in the style of LinkedIn's 2026 iconography: outline by default,
   // filled (or heavier) when the style is on. The CSS does the switch: shapes
-  // marked .f/.d get filled, every other stroke gets heavier.
+  // marked .d get filled, every other stroke gets heavier. Bold (.f) is always solid.
   const svg = (body, w = 20) => `<svg viewBox="0 0 24 24" width="${w}" height="${w}" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${body}</svg>`;
   const ICONS = {
     bold: svg('<path class="f" fill-rule="evenodd" d="M6.5 4.5h6.75a4 4 0 0 1 2.7 6.95 4.25 4.25 0 0 1-2.2 8.05H6.5z M9.25 7.25v3.5h4a1.75 1.75 0 0 0 0-3.5z M9.25 13.25v3.5h4.5a1.75 1.75 0 0 0 0-3.5z"/>'),
@@ -40,7 +40,9 @@
   const AUTHOR_URL = 'https://www.linkedin.com/in/simondiff/';
   const REPO_URL = 'https://github.com/SimonDiff/linkedin-text-formatter';
 
-  const MAC = /Mac|iPhone|iPad/.test(navigator.userAgentData?.platform || navigator.platform || navigator.userAgent);
+  // Case-insensitive: Chrome's userAgentData.platform says "macOS", which /Mac/ missed,
+  // so Macs got Ctrl shortcuts and "Ctrl" key caps.
+  const MAC = /mac|iphone|ipad/i.test(navigator.userAgentData?.platform || navigator.platform || navigator.userAgent);
   const KEYS = { bold: 'B', italic: 'I', underline: 'U' };
   // Keys as a list, drawn as key caps joined by "+" in the tooltip: ['⌘ cmd', 'B'] or ['Ctrl', 'B'].
   const shortcut = (id) => (KEYS[id] ? [MAC ? '⌘ cmd' : 'Ctrl', KEYS[id]] : null);
@@ -79,6 +81,8 @@
     }
     .compact button { min-width: 26px; height: 28px; padding: 0 2px; }
     .compact button svg:first-child { width: 18px; height: 18px; }
+    /* Bold's icon is always solid, like LinkedIn's own B; the bar underneath marks it on. */
+    .f { fill: currentColor; stroke: none; }
     button:hover { background: rgba(0,0,0,.08); color: rgba(0,0,0,.9); }
     button:focus-visible { outline: 2px solid #0a66c2; outline-offset: -2px; }
     /* Selected, like LinkedIn's nav: filled icon in near-black with a bar under it. */

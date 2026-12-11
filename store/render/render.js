@@ -83,7 +83,8 @@ async function run(page, name) {
   // Hover a button (shows its tooltip) and draw a pointer on it.
   const pointAt = async (sel) => {
     const r = await rect(btn(sel)); const p = mid(r);
-    await page.mouse.move(p.x, p.y); await page.waitForTimeout(450);
+    // Leave first: a click may have left the pointer here, and no mouseover would fire.
+    await page.mouse.move(1, 1); await page.mouse.move(p.x, p.y, { steps: 4 }); await page.waitForTimeout(450);
     await m('cursor', p.x + 2, p.y + 2);
     return r;
   };
