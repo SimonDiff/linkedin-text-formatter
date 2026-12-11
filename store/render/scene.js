@@ -50,7 +50,7 @@
     <div class="overlay"></div>
     <div role="dialog" aria-label="Create a post">
       <div class="dhead"><div class="av a1">AM</div><div><h3>Alex Morgan</h3><p>Post to Anyone ▾</p></div><div class="x">✕</div></div>
-      <div class="dbody"><div class="tiptap ProseMirror" contenteditable="true" role="textbox">${html}</div></div>
+      <div class="dpad"><div class="dbody"><div class="tiptap ProseMirror" contenteditable="true" role="textbox">${html}</div></div></div>
       <div class="dfoot"><div class="ic"></div><div class="ic"></div><div class="ic"></div><div class="post-btn">Post</div></div>
     </div>`;
 
